@@ -112,7 +112,7 @@ h2 #ncount{color:var(--accent);margin-left:6px}
       <label>Fecha
         <input id="fecha" type="date">
       </label>
-      <label>Título del presupuesto
+      <label>Título del documento
         <input id="titulo" autocomplete="off">
       </label>
     </div>
@@ -36664,7 +36664,7 @@ $("dlPdf").addEventListener("click", async ()=>{
     y -= 4; ctext(CLINIC.email,reg,7.5,y,rgb(.12,.27,.63)); y -= 26;
     const f="Fecha: "+fechaTexto(); page.drawText(f,{x:PW-M-reg.widthOfTextAtSize(f,10),y,size:10,font:reg,color:black}); y -= 20;
     page.drawText(`${S.tipo}: ${S.nombre.trim()}`,{x:M,y,size:11,font:bold,color:black}); y -= 22;
-    ctext("Presupuesto"+(S.titulo.trim()?": "+S.titulo.trim():""),reg,11,y); y -= 12;
+    if(S.titulo.trim()){ ctext(S.titulo.trim(),reg,11,y); y -= 12; } else { y -= 4; }
     // tabla
     const cw=[214,84,92,60,84]; const TW=cw.reduce((a,b)=>a+b,0); const x0=(PW-TW)/2; const FS=9, LH=11, PAD=5;
     const {body, foot} = tableData(); const named = S.rows.filter(r=>r.name.trim());
@@ -36732,7 +36732,7 @@ $("dlWord").addEventListener("click", async ()=>{
     P(CLINIC.email,{align:D.AlignmentType.CENTER,size:15,color:"1E46A0",after:240}),
     P("Fecha: "+fechaTexto(),{align:D.AlignmentType.RIGHT,after:120}),
     P(`${S.tipo}: ${S.nombre.trim()}`,{bold:true,size:22,after:160}),
-    P("Presupuesto"+(S.titulo.trim()?": "+S.titulo.trim():""),{align:D.AlignmentType.CENTER,size:22,after:120}),
+    P(S.titulo.trim(),{align:D.AlignmentType.CENTER,size:22,after:120}),
     tbl];
   const an=activeNotes();
   if(an.length){
